@@ -45,7 +45,9 @@ Boost provides your agent 15+ tools and skills that help agents build Laravel ap
 
 The `laravel-users` MCP server in `.mcp.json` connects local MCP clients to the application. It provides `list_users` (50 users per page by default, up to 100), `create_user`, `update_user`, and `delete_user` tools. Passwords are hashed and never returned.
 
-The optional HTTP endpoint is `POST /mcp`. It requires HTTP Basic authentication and an allowlisted user. Set `MCP_ADMIN_EMAILS` in `.env` to a comma-separated list of administrator email addresses; remote access is denied when the list is empty. Use HTTPS when connecting remotely.
+The optional HTTP endpoint is `POST /mcp`. It uses OAuth 2.1 (Laravel Passport) and only permits users whose email addresses are listed in `MCP_ADMIN_EMAILS`. Set that variable in `.env` to a comma-separated list of administrator email addresses. The login page only accepts those allowlisted accounts, and OAuth client registrations are limited to ChatGPT's redirect domain.
+
+To connect from ChatGPT on the web, add a custom MCP server using `https://your-domain.example/mcp` and choose OAuth authentication. Sign in with an allowlisted administrator account when prompted. In production, set `APP_URL` to the HTTPS site URL, run `php artisan migrate --force`, and generate Passport keys once with `php artisan passport:keys`. Persist those keys across deployments and keep the private key out of source control.
 
 ## Contributing
 
