@@ -47,6 +47,8 @@ The `laravel-users` MCP server in `.mcp.json` connects local MCP clients to the 
 
 The optional HTTP endpoint is `POST /mcp`. It uses OAuth 2.1 (Laravel Passport) and only permits users whose email addresses are listed in `MCP_ADMIN_EMAILS`. Set that variable in `.env` to a comma-separated list of administrator email addresses. The login page only accepts those allowlisted accounts, and OAuth client registrations are limited to ChatGPT's redirect domain.
 
+Set `MCP_ADMIN_PASSWORD` as a local environment variable or deployment secret, then run `php artisan db:seed` to create or update the first allowlisted administrator account. The password is hashed before it is saved; never commit the configured password.
+
 To connect from ChatGPT on the web, add a custom MCP server using `https://your-domain.example/mcp` and choose OAuth authentication. Sign in with an allowlisted administrator account when prompted. In production, set `APP_URL` to the HTTPS site URL, run `php artisan migrate --force`, and generate Passport keys once with `php artisan passport:keys`. Persist those keys across deployments and keep the private key out of source control.
 
 ## Contributing
